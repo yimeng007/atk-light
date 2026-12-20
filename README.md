@@ -19,14 +19,17 @@ ATK 鼠标的轻量托盘面板（Windows），围绕设备自身的 USB HID 接
 > 本项目只实现了鼠标这一套。要支持其他产品线，请用 `tools/usb-capture/` 自行抓包并修改代码；
 > 本项目不提供移植支持，也不对其他设备上的使用后果负责。
 
-## 界面
+## 界面预览与在线演示
+
+**在线演示**：https://yimeng007.github.io/atk-light/demo/
+
+> **演示页为纯前端模拟**：拉出 / 收起面板、主题切换、偏好设置与各控件都能点击体验，
+> 但设备数据均为示例值，**网页不连接真实鼠标、不读写设备**。
+
+**静态截图（任何环境都可见）**：
 
 <p align="center">
   <img src="docs/images/interface.png" width="720" alt="ATK-Light 面板界面演示">
-</p>
-
-<p align="center">
-  <a href="https://yimeng007.github.io/atk-light/demo/">▶ 在线打开网页演示（静态页面，示例数据）</a>
 </p>
 
 ## 功能特性
