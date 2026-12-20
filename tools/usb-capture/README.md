@@ -84,7 +84,7 @@ node parse.js --diff before.pcap after.pcap
 
 ### 典型的定位流程
 
-1. 打开官方 HUB 的配置页，抓一次 → `before.pcap`
+1. 打开 ATK HUB 的配置页，抓一次 → `before.pcap`
 2. **只改一项设置**（例如 LOD 从 1.1 调到 1.3）
 3. 再抓一次 → `after.pcap`
 4. `node parse.js --diff before.pcap after.pcap`
@@ -136,13 +136,13 @@ ECC 校验让字段边界变得很好认：单个参数通常是 `[值][0x55−�
 
 ### 5. 索引顺序不要想当然
 
-物理位置（图上上下下）和 EEPROM 索引顺序不一定一致。本机实测侧键：
+物理位置（图上上下下）和 EEPROM 索引顺序不一定一致。实测侧键：
 索引 `3` 对应**后退**、`4` 对应**前进**，与 HID 标准按钮位一致，但和界面上"前进在上"的直观顺序相反。
 以实测为准。
 
 ## 适配新设备
 
-想把这套方法用到别的型号上，看 **[`adapter-guide.md`](adapter-guide.md)**——
+想把这套方法用到 **ATK 品牌系列其他型号**上（仅限 ATK 品牌），看 **[`adapter-guide.md`](adapter-guide.md)**——
 从抓基准包到谨慎写入的 8 步，每步都写了「该做什么」和「可以问 AI 什么」。
 
 ## 关于蓝牙

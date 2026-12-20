@@ -117,7 +117,7 @@ function modeFields(file) {
   /* 只看读 EEPROM（cmd=8）且有长度的帧——这类才是「配置快照」 */
   const reads = frames.filter((f) => f.cmd === 8 && f.len > 0 && f.dir === 'IN');
   if (!reads.length) {
-    console.log('没有读到配置帧（cmd=8）。建议在抓包时打开官方 HUB 的配置页，让它把参数读一遍。');
+    console.log('没有读到配置帧（cmd=8）。建议在抓包时打开 ATK HUB 的配置页，让它把参数读一遍。');
     return;
   }
 

@@ -15,19 +15,5 @@ node_modules/
 Thumbs.db
 desktop.ini
 
-# 备份与临时（含原始协议表的备份，绝不提交）
-_备份/
-_备份-*
+# 临时 / 日志
 *.log
-
-# 旧的中文截图（已统一用 docs/images/ 英文名）
-ATK-Light-网页版/预览-*.png
-
-# 交接说明（本地给 DeepSeek Harness 用，不进仓库）
-交接说明.md
-
-# 个人研究笔记（不公开）
-经验与探索.md
-
-# 本地记录（上传前核对用，不提交）
-本地记录-*.md

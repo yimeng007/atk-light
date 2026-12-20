@@ -1,21 +1,42 @@
 {
   "name": "atk-light-panel",
-  "version": "2.1.0",
-  "description": "ATK-Light 托盘面板（网页版）",
+  "version": "2.2.0",
+  "description": "ATK-Light 托盘面板",
+  "homepage": "https://github.com/yimeng007/atk-light",
   "main": "tray-main.js",
-  "author": "ATK-Light",
+  "author": "yimeng007",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dev": "electron .",
+    "build:win": "electron-builder --win portable --x64",
+    "build:nsis": "electron-builder --win nsis --x64",
+    "build:dir": "electron-builder --win dir --x64"
+  },
+  "dependencies": {
+    "koffi": "^3.5.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "build": {
     "appId": "com.atk.lightpanel",
     "productName": "ATK-Light",
-    "electronVersion": "28.3.3",
+    "electronVersion": "45.8.1",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
     "directories": {
       "output": "release"
     },
     "files": [
       "index.html",
+      "styles.css",
+      "js/**/*",
       "tray-main.js",
       "preload.js",
       "package.json",
@@ -34,7 +55,17 @@
       "icon": "assets/icon.png"
     },
     "portable": {
-      "artifactName": "ATK-Light-${version}.exe"
+      "artifactName": "ATK-Light-${version}.exe",
+      "useZip": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ATK-Light",
+      "artifactName": "ATK-Light-${version}-Setup.${ext}"
     },
     "asar": false,
     "compression": "normal"

@@ -11,6 +11,9 @@ contextBridge.exposeInMainWorld('__ATK_TRAY__', {
   // 收起面板（不是退出进程）
   hide: () => { ipcRenderer.send('panel-hide'); },
 
+  /* 图钉：钉住后点外面不收起（主进程 win.on('blur') 据此决定是否立即 hide） */
+  setPinned: (on) => { ipcRenderer.send('panel-pin', !!on); },
+
   // 真正退出应用：交给主进程 app.quit()，先标记 isQuitting 避免被 hide-on-close 拦住
   quit: () => { ipcRenderer.send('app-quit'); },
 
@@ -21,6 +24,14 @@ contextBridge.exposeInMainWorld('__ATK_TRAY__', {
   /* 把画好的托盘图标 PNG（dataURL）交给主进程 */
   setTrayBattery: (payload) => { ipcRenderer.send('tray-battery', payload); },
   setWindowBg: (color) => { ipcRenderer.send('window-bg', String(color)); },
+
+  /* 主进程要求弹一条面板内 toast（second-instance「已经在运行了」）。
+     以前主进程用 executeJavaScript 调页面全局 toast()，重构后 toast 收进模块，改走 IPC。 */
+  onToast: (cb) => { ipcRenderer.on('panel-toast', (_event, msg) => cb(String(msg))); },
+
+  /* 面板显示/隐藏（主进程 showPanel/hidePanel 发出）。backgroundThrottling:false 时
+     document.hidden 恒为 false，3 秒实时轮询改由这个事件控制开关。 */
+  onPanelVisible: (cb) => { ipcRenderer.on('panel-visible', (_event, v) => cb(!!v)); },
 
   // 开机自启动：读/写都由主进程处理，渲染层只拿结果
   getAutoStart: () => ipcRenderer.invoke('autostart:get'),
