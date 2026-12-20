@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-glass="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATK-Light 面板 · 拉板网页演示</title>
+<meta name="description" content="ATK-Light 托盘面板的网页界面还原：右下角托盘图标拉出面板，设备数据为示例值，网页不连接真实设备。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f12'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff7a18' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23ff7a18'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-open">
+
+<main class="desktop" id="desktop">
+  <div class="scene" aria-hidden="true"></div>
+
+  <section class="intro">
+    <p class="eyebrow">ATK-Light · 托盘面板网页演示</p>
+    <h1>ATK-Light 面板</h1>
+    <p class="lead">把 Windows 托盘里弹出的「拉板」搬到网页上：右下角托盘图标、400×676 圆角面板、暗色与亮色主题、偏好设置都按程序界面还原。</p>
+    <ul class="notes">
+      <li>点右下角<strong>托盘图标</strong>（电量环 87%）或下方按钮：拉出 / 收起面板。</li>
+      <li>设备数据是<strong>示例值</strong>——网页不连接真实鼠标，点控件只更新界面。</li>
+      <li>面板里的控件都能点；点面板外面会收起（钉住后不收起）。</li>
+    </ul>
+    <div class="intro-actions">
+      <button class="btn primary" id="btnTogglePanel" type="button" aria-controls="panel" aria-expanded="true">收起面板</button>
+      <button class="btn" id="btnOpenSettingsDemo" type="button">打开设置页</button>
+      <label class="glass-check" title="Win11 亚克力玻璃效果：backdrop-filter 模糊 + 半透明层 + 噪点">
+        <input type="checkbox" id="chkGlass" checked>
+        亚克力玻璃
+      </label>
+    </div>
+  </section>
+
+  <!-- ======== 拉板：托盘弹出的面板 ======== -->
+  <div class="panel-dock" id="panelDock">
+    <div class="panel" id="panel" role="region" aria-label="ATK-Light 面板（演示）">
+
+      <!-- ======== 设备列表 ======== -->
+      <div class="view active" id="view-devices">
+        <div class="scroll">
+          <div class="device-list" id="deviceList"><!-- JS 渲染 --></div>
+        </div>
+        <div class="footer">
+          <div class="pin-row">
+            <button class="pin-btn" id="btnPin" type="button" aria-pressed="false" title="固定面板：点外面不收起">📌 固定面板</button>
+          </div>
+          <a class="action-row" id="btnHub" href="https://hub.atk.pro/" target="_blank" rel="noopener">
+            <span class="label">打开 ATK HUB 网页</span>
+            <span class="hint"><span class="badge-web">hub.atk.pro</span>↗</span>
+          </a>
+          <button class="action-row" id="btnSettings" type="button">
+            <span class="label">打开设置</span>
+            <span class="hint" id="settingsHint">暗色模式 · 30 分钟轮询</span>
+            <span class="chev">›</span>
+          </button>
+          <button class="action-row" id="btnQuit" type="button">
+            <span class="label">退出应用</span>
+            <span class="hint" id="quitHint">v2.2.0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ======== 偏好设置 ======== -->
+      <div class="view" id="view-settings">
+        <div class="settings-head">
+          <button class="back-btn" id="btnBack" type="button" aria-label="返回设备列表">←</button>
+          <div class="settings-title">ATK-Light 偏好设置</div>
+        </div>
+        <div class="settings-body">
+
+          <div class="sec">
+            <div class="sec-head">
+              <div class="sec-title">开机自启动</div>
+              <button class="toggle" id="tgAutoStart" type="button" role="switch" aria-checked="true" aria-label="开机自启动"></button>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head"><div class="sec-title">界面外观模式 (Theme)</div></div>
+            <div class="sec-body">
+              <div class="seg" id="segTheme">
+                <button type="button" data-v="system">跟随系统</button>
+                <button type="button" data-v="dark" class="active">暗色模式</button>
+                <button type="button" data-v="light">亮色模式</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head"><div class="sec-title">托盘图标样式</div></div>
+            <div class="sec-body">
+              <div class="row-note">有设备在线时，托盘图标显示电量</div>
+              <div class="seg tight" id="segTrayStyle">
+                <button type="button" data-v="ring">圆形电量环</button>
+                <button type="button" data-v="block">纯数字</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head"><div class="sec-title">后台休眠电量轮询间隔</div></div>
+            <div class="sec-body">
+              <div class="seg tight" id="segInterval">
+                <button type="button" data-v="0">仅弹窗</button>
+                <button type="button" data-v="1">1 分</button>
+                <button type="button" data-v="5">5 分</button>
+                <button type="button" data-v="10">10 分</button>
+                <button type="button" data-v="15">15 分</button>
+                <button type="button" data-v="30" class="active">30 分</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head">
+              <div class="sec-title">设备满电通知</div>
+              <button class="test-link" type="button" data-test="full">测试通知</button>
+              <button class="toggle" id="tgFull" type="button" role="switch" aria-checked="true" aria-label="设备满电通知"></button>
+            </div>
+            <div class="sec-sub">当设备电量充满至 100% 时发送系统通知提醒</div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head">
+              <div class="sec-title">低电量通知</div>
+              <button class="test-link" type="button" data-test="low">测试通知</button>
+              <button class="toggle" id="tgLow" type="button" role="switch" aria-checked="true" aria-label="低电量通知"></button>
+            </div>
+            <div class="sec-sub">当设备电量低于设定值 (20%) 时发送系统通知提醒</div>
+            <div class="sec-body">
+              <div class="seg tight" id="segThreshold">
+                <button type="button" data-v="10">10%</button>
+                <button type="button" data-v="15">15%</button>
+                <button type="button" data-v="20" class="active">20%</button>
+                <button type="button" data-v="25">25%</button>
+                <button type="button" data-v="30">30%</button>
+                <button type="button" data-v="40">40%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head"><div class="sec-title">已记录设备</div></div>
+            <div class="sec-sub" id="knownHint">首次连接成功读到数据后才会被记住；之后断开显示「睡眠 / 离线」。</div>
+            <div class="sec-body" style="display:flex;gap:8px">
+              <button class="hid-btn" id="btnRefresh" type="button" style="margin-top:0">立即刷新</button>
+              <button class="hid-btn" id="btnClear" type="button" style="margin-top:0">清除记录</button>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head"><div class="sec-title">恢复出厂设置</div></div>
+            <div class="sec-sub">把鼠标恢复到出厂状态：按键映射、轮询率、LOD、DPI 四档、灯效、传感器修正。
+              出厂值由ATK HUB 的「重置」逐字节对照测得，不是猜的。</div>
+            <button class="hid-btn danger" id="btnFactory" type="button">恢复出厂设置</button>
+          </div>
+
+          <div class="sec">
+            <div class="sec-head"><div class="sec-title">连接真实设备（WebHID）</div></div>
+            <div class="sec-sub">需要 Chrome / Edge；在弹出框里选中鼠标。演示页只调用 WebHID 查看设备信息，<strong>不发送任何写入报文</strong>。</div>
+            <button class="hid-btn primary" id="btnHid" type="button">连接设备</button>
+            <div class="hid-status" id="hidStatus">已记录 2 台 · 在线 2 台</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <!-- 危险操作确认层（面板内自绘） -->
+      <div class="modal-mask" id="modalMask" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <div class="modal-title" id="modalTitle">确认修改</div>
+          <div class="modal-body" id="modalBody"></div>
+          <div class="modal-actions">
+            <button class="modal-btn" id="modalCancel" type="button">取消</button>
+            <button class="modal-btn danger" id="modalOk" type="button">确定修改</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="taskbar" aria-label="模拟系统托盘">
+    <div class="taskbar-left">
+      <span class="tb-start" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16"><rect x="1" y="1" width="6" height="6" rx="1.2" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.2" fill="currentColor" opacity=".72"/><rect x="1" y="9" width="6" height="6" rx="1.2" fill="currentColor" opacity=".72"/><rect x="9" y="9" width="6" height="6" rx="1.2" fill="currentColor" opacity=".45"/></svg>
+      </span>
+      <span class="tb-caption">ATK-Light 托盘演示</span>
+      <button class="tb-demo" id="btnDemoTip" type="button" title="再次查看演示说明">ⓘ 演示提示</button>
+    </div>
+    <div class="taskbar-right">
+      <span class="tb-clock" id="tbClock"></span>
+      <button class="tray-btn" id="trayBtn" type="button" aria-pressed="true" aria-label="ATK-Light 托盘图标（电量 87%）：点击拉出或收起面板" title="ATK-Light 托盘图标 · 87%">
+        <svg class="tray-ring" viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="ring-bg" cx="18" cy="18" r="13.5" fill="none" stroke-width="3"></circle>
+          <circle class="ring-fg" cx="18" cy="18" r="13.5" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="73.8 84.8" transform="rotate(-90 18 18)"></circle>
+          <text class="ring-text" x="18" y="21.6" text-anchor="middle">87</text>
+        </svg>
+        <span class="tray-num" aria-hidden="true">87</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- 彩蛋：左右两块自动漂浮的大光斑（右橙 / 左蓝，不跟随鼠标，pointer-events:none） -->
+  <div class="ambient-orb" id="ambientOrb" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--blue" id="ambientOrbB" aria-hidden="true"></div>
+</main>
+
+<!-- ======== 入场演示提示弹窗 ======== -->
+<div class="demo-gate" id="demoGate" hidden>
+  <div class="demo-gate-card" role="dialog" aria-modal="true" aria-labelledby="demoGateTitle" aria-describedby="demoGateBody">
+    <div class="demo-gate-badge">演示</div>
+    <h2 id="demoGateTitle">这是演示页面</h2>
+    <p id="demoGateBody">本页面是 <strong>ATK-Light 托盘面板</strong>的网页界面演示：<strong>仅用于演示</strong>，不连接真实设备，<strong>不会写入任何数据</strong>——看到的设备名称、电量与参数均为示例值。</p>
+    <ul class="demo-gate-list">
+      <li>界面操作只会更新本页显示，不会写入鼠标或任何设备；</li>
+      <li>设置里的「连接真实设备（WebHID）」仅用于查看设备信息，不发送写入报文；</li>
+      <li>「已确认」只关闭本次，刷新后会再出现；点「不再提示」后本浏览器不再弹出（之后可点左下角「ⓘ 演示提示」再次打开）。</li>
+    </ul>
+    <div class="demo-gate-actions">
+      <button class="btn" id="btnDemoAck" type="button">已确认</button>
+      <button class="btn primary" id="btnDemoNever" type="button">不再提示</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
